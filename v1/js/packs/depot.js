@@ -246,6 +246,32 @@
           'repeat 20\n  forward 2\n  turn right\nend',
           'repeat 2\n  forward 5\n  turn right\n  forward 3\n  turn right\nend'
         ]
+      },
+      {
+        id: 'depot-10',
+        title: 'Turn Back',
+        teaches: 'u-turn',
+        // WHY: the crate is at the far end of a one-cell aisle and the pad is behind the drone, so the
+        //      route has to reverse. The honest reversal is one line; the two-turn route is six lines
+        //      against a Budget of five, so the word is the answer and not a convenience
+        //      (docs/features/loopworks-u-turn-levels, GRILL A2 and A3).
+        budget: 5,
+        goal: { kind: 'fill', count: 1 },
+        goalSentence: 'Bring the crate at the end of the aisle back to the marked pad.',
+        teachesSentence: 'u-turn turns the drone all the way around in one line, where two turns would cost two.',
+        rows: [
+          '#########',
+          '#.......#',
+          '#########'
+        ],
+        start: { x: 1, y: 1, dir: 'E' },
+        pads: [[3, 1]],
+        crates: [[7, 1]],
+        traps: [
+          'forward 5\ngrab\nturn left\nturn left\nforward 2\ndrop',
+          'forward 6',
+          'forward 5\ngrab\nforward 2\ndrop'
+        ]
       }
     ]
   };

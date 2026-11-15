@@ -192,6 +192,32 @@
           'forward 1\nturn right\ngrab\nturn left\nforward 4\nturn right\ndrop',
           'turn left\nturn left\ngrab'
         ]
+      },
+      {
+        // WHY: the Workplace mirror of depot-10, the way this pack already mirrors depot boards. The crate
+        //      is at the far end of a one-cell aisle and the pad is behind the drone, so the route has to
+        //      reverse and the Budget of five refuses the two-turn route
+        //      (docs/features/loopworks-u-turn-levels, GRILL A2, A3 and A5).
+        id: 'polish-6',
+        title: 'Powrot',
+        teaches: 'u-turn',
+        budget: 5,
+        goal: { kind: 'fill', count: 1 },
+        goalSentence: 'Bring the crate at the end of the aisle back to the marked pad - zawracaj, turn back.',
+        teachesSentence: 'u-turn turns the drone all the way around in one line, where two turns would cost two.',
+        rows: [
+          '##########',
+          '#........#',
+          '##########'
+        ],
+        start: { x: 1, y: 1, dir: 'E' },
+        pads: [[2, 1]],
+        crates: [[8, 1]],
+        traps: [
+          'forward 6\ngrab\nturn left\nturn left\nforward 4\ndrop',
+          'forward 7',
+          'forward 6\ngrab\nforward 3\ndrop'
+        ]
       }
     ]
   };

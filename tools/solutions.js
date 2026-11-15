@@ -39,7 +39,11 @@
     'night-7': 'repeat 8\n  turn left\n  if crate ahead: grab\n  turn left\n  turn left\n  if pad ahead: drop\n  turn left\n  forward 1\nend',
     'night-8': 'forward 1\nturn left\ngrab\nturn right\nforward 3\ndrop\nturn left\nturn left\nforward 2\nturn right\ngrab\nturn right\ndrop',
     'night-9': 'forward 6\ngrab\nturn left\nturn left\nforward 3\ndrop',
-    'night-10': 'forward 1\nturn left\ngrab\nturn right\nforward 6\ndrop\nturn left\nturn left\nforward 5\nturn right\ngrab\nturn right\ndrop'
+    'night-10': 'forward 1\nturn left\ngrab\nturn right\nforward 6\ndrop\nturn left\nturn left\nforward 5\nturn right\ngrab\nturn right\ndrop',
+    // WHY: the two levels that spend the sixth verb. Each program is the measured win inside its Budget
+    //      of five (docs/features/loopworks-u-turn-levels, PRD-TRD section 7).
+    'depot-10': 'forward 5\ngrab\nu-turn\nforward 2\ndrop',
+    'polish-6': 'forward 6\ngrab\nu-turn\nforward 4\ndrop'
   };
 
   host.LoopworksSolutions = LoopworksSolutions;
